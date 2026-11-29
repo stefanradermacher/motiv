@@ -365,6 +365,8 @@ Bringt das Ziehen von Bildern in den Finder und in andere Apps und Bilddaten bei
 2. In App Store Connect unter „macOS-App“ mit „+“ die Version 1.1.3 anlegen und „Neue Funktionen“ auf Deutsch und Englisch eintragen (oben).
 3. Den Build wählen, „Zur Prüfung hinzufügen“ und übermitteln, den Stand mit `v1.1.3-build<Nummer>` taggen.
 
+Version 1.1.3 (Build 73) wurde am 29. November 2026 eingereicht; der Stand trägt den Tag `v1.1.3-build73`.
+
 ## Nach der Freigabe einer neuen Version
 
 - [ ] In `CHANGELOG.md` und `CHANGELOG.en.md` „noch nicht veröffentlicht“ durch das Datum der Freigabe ersetzen.
@@ -376,5 +378,3 @@ Bringt das Ziehen von Bildern in den Finder und in andere Apps und Bilddaten bei
 - [ ] Für 1.1.1: GitHub-Issue #1 (Diashow, Scrollbalken) schließen.
 
 Der Link zum Store (`https://apps.apple.com/app/id6816479220`) bleibt bei Updates gleich.
-
-Version 1.1.3 (Build 73) wurde am 29. November 2026 eingereicht; der Stand trägt den Tag `v1.1.3-build73`.
