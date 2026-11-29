@@ -376,3 +376,5 @@ Bringt das Ziehen von Bildern in den Finder und in andere Apps und Bilddaten bei
 - [ ] Für 1.1.1: GitHub-Issue #1 (Diashow, Scrollbalken) schließen.
 
 Der Link zum Store (`https://apps.apple.com/app/id6816479220`) bleibt bei Updates gleich.
+
+Version 1.1.3 (Build 73) wurde am 29. November 2026 eingereicht; der Stand trägt den Tag `v1.1.3-build73`.
