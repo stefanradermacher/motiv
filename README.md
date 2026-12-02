@@ -42,6 +42,10 @@ Die Versionsnummer steht im Projekt unter „Version“ (`MARKETING_VERSION`) un
 
 **Vor jedem Upload in den App Store einmal `./scripts/bump-build.sh` ausführen und mitcommitten** — App Store Connect verlangt für jeden Upload eine höhere Nummer als für den vorigen. Die eingereichten Stände tragen Tags wie `v1.0-build46`.
 
+Das Archiv für den App Store baut `./scripts/archive.sh`: Es legt das Archiv dort ab, wo der Organizer von Xcode es zeigt („Motiv ‹Version› (‹Build›)“), und prüft Version, Architekturen, Team und Berechtigungen. Hochgeladen wird im Organizer.
+
+Gebaute Kopien von Motiv (aus `build.sh` und dem Archiv) meldet das jeweilige Skript bei macOS wieder ab. Sonst stünden sie neben der installierten App in „Öffnen mit“.
+
 Nachträglich lässt sich die Nummer nicht setzen: `CFBundleVersion` wird beim Verarbeiten der `Info.plist` eingesetzt, und ein Skript, das die fertige Plist im Produkt ändert, wird von Xcode danach wieder überschrieben.
 
 Das App-Icon und das Dokumentsymbol zeichnet `scripts/make_icon.swift`: das App-Icon in den Asset-Katalog, das Dokumentsymbol nach `Resources/ImageDocument.icns`. Das Dokumentsymbol zeigt macOS nur, wenn Motiv die Standard-App für ein Bildformat ist, und auch dann meist nur dort, wo es keine Vorschau des Bildes gibt. Nach Änderungen an der Zeichnung im Projektordner `swift scripts/make_icon.swift` ausführen.
