@@ -2,11 +2,13 @@
 
 Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzahlen sind Apples Obergrenzen.
 
+**Stand 15.12.2026:** Schlüsselwörter, Beschreibungseinleitungen und Screenshot-Reihenfolge sind für das nächste Update überarbeitet und noch nicht in App Store Connect eingetragen.
+
 ## Grunddaten
 
 | Feld | Wert |
 |---|---|
-| Name (30) | Motiv (Deutsch), Motiv – Image Viewer (Englisch) |
+| Name (30) | Motiv – Bildbetrachter (Deutsch), Motiv – Image Viewer (Englisch) |
 | Untertitel (30) | Deine Ordner, deine Bilder |
 | Bundle-ID | com.stefanradermacher.motiv |
 | SKU | motiv-macos |
@@ -20,7 +22,7 @@ Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzah
 | Marketing-URL | https://stefanradermacher.com/projects/motiv |
 | Datenschutz-URL | https://stefanradermacher.com/projects/motiv/datenschutz |
 
-Für Englisch (USA und UK) ist „Motiv“ in App Store Connect bereits reserviert. Beide englischen Fassungen heißen deshalb „Motiv – Image Viewer“; auf dem Mac und im deutschen Eintrag bleibt es „Motiv“. Im App Store gibt es weitere Apps mit „Motiv“ im Namen, darunter Shures „MOTIV Video“; das halten wir für unbedenklich.
+Für Englisch (USA und UK) ist „Motiv“ in App Store Connect bereits reserviert. Beide englischen Fassungen heißen deshalb „Motiv – Image Viewer“; der deutsche Eintrag heißt „Motiv – Bildbetrachter“, auf dem Mac selbst bleibt es „Motiv“. Im App Store gibt es weitere Apps mit „Motiv“ im Namen, darunter Shures „MOTIV Video“; das halten wir für unbedenklich.
 
 Der Untertitel ist zugleich der Claim von Motiv, wie „PDFs lesen, sonst nichts“ bei Leser. In englischen Texten heißt es immer „image“, nie „picture“.
 
@@ -30,7 +32,9 @@ Motiv zeigt deine Bilder dort, wo sie liegen: in Ordnern, schnell und ohne Impor
 
 ## Beschreibung (4000)
 
-Motiv ist ein Bild- und Galeriebetrachter für den Mac. Es zeigt Bilder dort, wo sie liegen, in deinen Ordnern: ohne Mediathek, ohne Import, ohne Anmeldung. Motiv modifiziert nie eine Datei.
+Motiv ist ein kostenloser, quelloffener Bildbetrachter für macOS, der direkt mit deinen Ordnern arbeitet. Durchstöbere deine Bildsammlung, ohne sie in eine Mediathek zu importieren, vergleiche bis zu vier Bilder nebeneinander und untersuche detaillierte Bildmetadaten. Deine Bilder bleiben dort, wo sie sind, und Motiv modifiziert nie eine Datei.
+
+Alle Funktionen sind kostenlos verfügbar. Keine Abonnements, keine Werbung, keine gesperrten Funktionen. Optionale In-App-Käufe sind ausschließlich freiwillige Trinkgelder zur Unterstützung der Entwicklung.
 
 Ordner statt Mediathek
 • Freigegebene Ordner und Favoriten in der Seitenleiste, Unterordner als Leiste über den Miniaturen
@@ -66,11 +70,10 @@ Ehrlich und offen
 • Kostenlos und quelloffen unter der Apache-Lizenz 2.0
 • Keine Werbung, kein Tracking, keine Analyse
 • Motiv baut selbst keine Verbindung ins Internet auf; nur das freiwillige Trinkgeld läuft über den App Store. Deine Bilder und Einstellungen bleiben auf deinem Mac
-• Wer mag, kann die Entwicklung mit einem freiwilligen Trinkgeld unterstützen. Es schaltet nichts frei, Motiv bleibt vollständig kostenlos.
 
 ## Schlüsselwörter (100, mit Komma, ohne Leerzeichen)
 
-Bilder,Fotos,Galerie,Betrachter,Viewer,Ordner,EXIF,vergleichen,Metadaten,HEIC,RAW,werbefrei
+Fotos,Galerie,Viewer,EXIF,Vergleich,Metadaten,HEIC,RAW,Diashow,Fotografie,Bildbrowser,WebP
 
 ## Neue Funktionen (4000)
 
@@ -116,14 +119,16 @@ Für die Sprachen „Englisch (USA)“ und „Englisch (UK)“ in App Store Conn
 
 **Werbetext (170):**
 
-Motiv displays your images where they are: in folders, fast and without importing. Compare, inspect, keep favourites. Free, ad-free, no data collection.
+Motiv displays your images where they are: in folders, fast and without importing. Compare, inspect, keep favorites. Free, ad-free, no data collection.
 
 **Beschreibung (4000):**
 
-Motiv is an image and gallery viewer for the Mac. It displays images where they are, in your folders: no library, no import, no sign-in. Motiv never modifies a file.
+Motiv is a free, open-source image viewer for Mac that works directly with your folders. Browse your photo collection without importing it into a library, compare up to four images side by side, and inspect detailed image metadata. Your images stay where they belong, and Motiv never modifies a file.
+
+All features are available for free. No subscriptions, no ads, no locked features. Optional in-app purchases are simply voluntary tips to support development.
 
 Folders instead of a library
-• Folders you granted access to and favourites in the sidebar, subfolders as a strip above the thumbnails
+• Folders you granted access to and favorites in the sidebar, subfolders as a strip above the thumbnails
 • Thumbnails in any size, sorted by name, capture date, modification date, size or kind
 • Optionally with all subfolders, grouped by folder
 • Find an image by typing the beginning of its name
@@ -156,11 +161,10 @@ Honest and open
 • Free and open source under the Apache License 2.0
 • No ads, no tracking, no analytics
 • Motiv itself never connects to the internet; only the voluntary tip goes through the App Store. Your images and settings stay on your Mac
-• If you like, you can support the development with a voluntary tip. It unlocks nothing; Motiv stays completely free.
 
 **Schlüsselwörter (100):**
 
-images,photos,gallery,viewer,browser,folder,EXIF,compare,metadata,HEIC,RAW,ad-free,privacy
+photo,gallery,browser,picture,EXIF,compare,metadata,HEIC,RAW,slideshow,photography,webp,avif
 
 **Neue Funktionen (4000):**
 
@@ -257,6 +261,8 @@ Printing (new in 1.0.1): “File → Print…” (⌘P) prints the image display
 Slideshow (new in 1.1): in the overview, the space bar starts a full-screen slideshow with the selected images or all images in the folder, as does “View → Slideshow” (⇧⌘F). The space bar pauses, the arrow keys page through the images, and Esc ends it. The transition, the time per image, and what happens after the last image are set in Settings.
 
 ## Screenshots
+
+Reihenfolge in App Store Connect ab dem nächsten Update: Übersicht, Vergleich, Trennlinie, Einzelansicht (`1-uebersicht`, `3-vergleich`, `4-trennlinie`, `2-einzelansicht`, englisch entsprechend). Die Dateinamen bleiben.
 
 In `docs/screenshots/`, 2880 × 1800 Pixel, aufgenommen als Fenster mit 1440 × 900 Punkten (`screencapture -o -l <Fenster-ID>`) und als JPEG in Qualität 90 gespeichert, die transparenten Fensterecken auf Weiß; das Prüfbild für die Trinkgelder bleibt PNG:
 
