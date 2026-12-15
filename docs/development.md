@@ -109,3 +109,7 @@ Zum Signieren mit eigenem Entwicklerkonto `Config/Local.xcconfig.example` nach `
 ## Geplant
 
 - Ordner beobachten statt „Aktualisieren“
+
+## Vorschaubild für GitHub
+
+`./scripts/make_social_preview.sh` erzeugt `docs/social-preview.png` (1280 × 640 Pixel) aus dem App-Symbol, dem Namen, dem Claim, dem Monogramm und einem englischen Screenshot. Nötig sind `rsvg-convert` und ImageMagick (`brew install librsvg imagemagick`). Hochgeladen wird das Bild von Hand unter Settings → General → Social preview des Repositories. Ändern sich Claim oder Screenshot, die Werte oben im Skript anpassen, neu erzeugen und neu hochladen.
