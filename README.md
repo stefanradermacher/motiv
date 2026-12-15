@@ -24,7 +24,7 @@ Motiv displays your images where they are: in your folders. There is no library,
 
 It is a viewer, not an editor, and never modifies your files.
 
-> “Motiv” is the German word for the subject of a picture.
+> “Motiv” [moˈtiːf] is the German word for the subject of an image.
 
 ## Features
 
