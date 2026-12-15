@@ -2,7 +2,7 @@
 
 What changed in Motiv from version to version. Deutsche Fassung: [CHANGELOG.md](CHANGELOG.md).
 
-## 1.1.3 – not yet released
+## 1.1.3 – 1 December 2026
 
 ### New
 

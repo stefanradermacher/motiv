@@ -2,7 +2,7 @@
 
 Was sich in Motiv von Version zu Version geändert hat. English version: [CHANGELOG.en.md](CHANGELOG.en.md).
 
-## 1.1.3 – noch nicht veröffentlicht
+## 1.1.3 – 1. Dezember 2026
 
 ### Neu
 
