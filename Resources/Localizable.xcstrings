@@ -481,6 +481,16 @@
         }
       }
     },
+    "Anzeigen …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display …"
+          }
+        }
+      }
+    },
     "Art": {
       "localizations": {
         "en": {
@@ -1021,6 +1031,16 @@
         }
       }
     },
+    "Die Standard-App konnte nicht geändert werden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The default app could not be changed."
+          }
+        }
+      }
+    },
     "Die Unterordner in einer Leiste über den Bildern zeigen": {
       "localizations": {
         "en": {
@@ -1487,6 +1507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Altitude"
+          }
+        }
+      }
+    },
+    "Im Finder geht es auch:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It also works in the Finder:"
           }
         }
       }
@@ -2571,6 +2601,16 @@
         }
       }
     },
+    "Unter dieser macOS-Version lässt sich die Standard-App nur im Finder festlegen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this version of macOS, the default app can only be set in the Finder."
+          }
+        }
+      }
+    },
     "Unterordner einbeziehen": {
       "localizations": {
         "en": {
@@ -2887,6 +2927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select an image to see its information."
+          }
+        }
+      }
+    },
+    "Wähle ein Bild aus, öffne „Ablage → Informationen“, wähle unter „Öffnen mit“ Motiv und klicke auf „Alle ändern …“. Das gilt jeweils für ein Bildformat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an image, choose “File → Get Info”, choose Motiv under “Open with”, and click “Change All…”. This applies to one image format at a time."
           }
         }
       }

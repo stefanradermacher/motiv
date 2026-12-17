@@ -123,7 +123,7 @@ Motiv never modifies any images. ⌘E opens an image in Preview, “Open With”
 
 ## Default App
 
-If Motiv should always open images, make it the default in Settings, for all formats or one by one. macOS asks you to confirm each format. “Reset” later gives a format back to the app that had it before. Camera RAW formats are deliberately not offered.
+If Motiv should always open images, make it the default in Settings, for all formats or one by one. macOS asks you to confirm each format. “Reset” later gives a format back to the app that had it before. On macOS 15 and early versions of macOS 26, this only works in the Finder: select an image, choose “File → Get Info”, choose Motiv under “Open with”, and click “Change All…”, once for each format. Settings then describe this way instead of offering the button. Camera RAW formats are deliberately not offered.
 
 # Settings
 

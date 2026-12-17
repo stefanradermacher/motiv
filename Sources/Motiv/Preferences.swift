@@ -165,6 +165,7 @@ private struct SettingsFooter: View {
 }
 
 private struct GeneralSettings: View {
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     @AppStorage(Preferences.overviewAfterGrantKey) private var overviewAfterGrant = false
 
     var body: some View {
@@ -172,7 +173,11 @@ private struct GeneralSettings: View {
             Section {
                 DefaultAppSettingsRow()
             } footer: {
-                if !DefaultAppOffer.isInstalled {
+                if !DefaultAppPermission.isGranted(refused: refused) {
+                    DefaultAppInstructions()
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                } else if !DefaultAppOffer.isInstalled {
                     SettingsFooter("Um Motiv als Standard festzulegen, muss die App im Ordner „Programme“ liegen.")
                 }
             }

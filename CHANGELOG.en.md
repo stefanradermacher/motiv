@@ -2,6 +2,12 @@
 
 What changed in Motiv from version to version. Deutsche Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## Unreleased
+
+### Improved
+
+**Default app on macOS 15.** macOS 15 does not allow apps from the App Store to make themselves the default app. Instead of a button that has no effect there, the settings now describe how to do it in the Finder.
+
 ## 1.1.3 – 1 December 2026
 
 ### New

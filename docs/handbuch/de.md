@@ -134,7 +134,7 @@ Mit ⌘P druckst du das gezeigte Bild oder alle ausgewählten, jedes auf einer e
 
 ## Standard-App
 
-Soll Motiv Bilder immer öffnen, legst du es in den Einstellungen als Standard fest, für alle Formate oder einzeln. macOS fragt für jedes Format selbst nach. „Zurücksetzen“ gibt ein Format später der App zurück, die es vorher hatte. Kamera-RAW bietet Motiv dabei bewusst nicht an.
+Soll Motiv Bilder immer öffnen, legst du es in den Einstellungen als Standard fest, für alle Formate oder einzeln. macOS fragt für jedes Format selbst nach. „Zurücksetzen“ gibt ein Format später der App zurück, die es vorher hatte. Unter macOS 15 und frühen Versionen von macOS 26 geht das nur im Finder: ein Bild auswählen, „Ablage → Informationen“, unter „Öffnen mit“ Motiv wählen und „Alle ändern …“ klicken, für jedes Format einmal. Die Einstellungen nennen dann diesen Weg statt des Knopfs. Kamera-RAW bietet Motiv dabei bewusst nicht an.
 
 # Einstellungen
 

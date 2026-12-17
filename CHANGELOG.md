@@ -2,6 +2,12 @@
 
 Was sich in Motiv von Version zu Version geändert hat. English version: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## Unveröffentlicht
+
+### Verbessert
+
+**Standard-App unter macOS 15.** macOS 15 erlaubt Apps aus dem App Store nicht, sich selbst zur Standard-App zu machen. Statt eines Knopfs, der dort nichts bewirkt, zeigen die Einstellungen jetzt, wie es im Finder geht.
+
 ## 1.1.3 – 1. Dezember 2026
 
 ### Neu

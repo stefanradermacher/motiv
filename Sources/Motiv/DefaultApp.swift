@@ -125,7 +125,7 @@ enum DefaultAppOffer {
                 let current = NSWorkspace.shared.urlForApplication(toOpen: type)
                 if let current, isMotiv(current) { continue }
                 if let current { previous[type.identifier] = current.path }
-                try? await NSWorkspace.shared.setDefaultApplication(at: Bundle.main.bundleURL, toOpen: type)
+                await DefaultAppPermission.setDefault(Bundle.main.bundleURL, for: type)
                 let now = NSWorkspace.shared.urlForApplication(toOpen: type)
                 guard let now, isMotiv(now) else { break run }
             }
@@ -144,7 +144,7 @@ enum DefaultAppOffer {
                 guard let current = NSWorkspace.shared.urlForApplication(toOpen: type), isMotiv(current),
                       let app = restoreApplication(for: type)
                 else { continue }
-                try? await NSWorkspace.shared.setDefaultApplication(at: app, toOpen: type)
+                await DefaultAppPermission.setDefault(app, for: type)
                 let now = NSWorkspace.shared.urlForApplication(toOpen: type)
                 guard let now, !isMotiv(now) else { break run }
                 previous[type.identifier] = nil
@@ -198,7 +198,7 @@ enum DefaultAppOffer {
             defaults.set(true, forKey: Key.wasDefault)
             return false
         }
-        guard isInstalled, !defaults.bool(forKey: Key.wasDefault) else { return false }
+        guard isInstalled, DefaultAppPermission.isGranted(), !defaults.bool(forKey: Key.wasDefault) else { return false }
 
         let usageDays = defaults.integer(forKey: Key.usageDays)
         switch defaults.integer(forKey: Key.offerCount) {
@@ -227,6 +227,7 @@ struct DefaultAppBanner: View {
             Button("Als Standard festlegen") {
                 Task {
                     await DefaultAppOffer.makeDefault()
+                    DefaultAppPermission.explainIfRefused()
                     onClose()
                 }
             }
@@ -243,6 +244,7 @@ struct DefaultAppBanner: View {
 
 /// Settings row showing the current default app for images, with buttons to change it.
 struct DefaultAppSettingsRow: View {
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     @State private var summary = Summary.current
     @State private var showsFormats = false
 
@@ -253,29 +255,35 @@ struct DefaultAppSettingsRow: View {
                     Label("Motiv", systemImage: "checkmark")
                 } else {
                     Text(summary.text).foregroundStyle(.secondary)
-                    Button("Motiv als Standard festlegen") {
-                        Task {
-                            await DefaultAppOffer.makeDefault()
-                            summary = .current
+                    if DefaultAppPermission.isGranted(refused: refused) {
+                        Button("Motiv als Standard festlegen") {
+                            Task {
+                                await DefaultAppOffer.makeDefault()
+                                summary = .current
+                            }
                         }
+                        .disabled(!DefaultAppOffer.isInstalled)
+                        .help("macOS fragt für jedes Bildformat einzeln nach; lehnst du einmal ab, fragt Motiv nicht weiter")
                     }
-                    .disabled(!DefaultAppOffer.isInstalled)
-                    .help("macOS fragt für jedes Bildformat einzeln nach; lehnst du einmal ab, fragt Motiv nicht weiter")
                 }
             }
         }
         LabeledContent("Einzelne Bildformate") {
             HStack {
-                Button("Zurücksetzen") {
-                    Task {
-                        await DefaultAppOffer.restore()
-                        summary = .current
+                if DefaultAppPermission.isGranted(refused: refused) {
+                    Button("Zurücksetzen") {
+                        Task {
+                            await DefaultAppOffer.restore()
+                            summary = .current
+                        }
                     }
+                    .disabled(!summary.hasMotiv)
+                    .help("Gibt die Bildformate wieder den Apps, die sie vor Motiv hatten, sonst Vorschau")
+                    Button("Anpassen …") { showsFormats = true }
+                        .disabled(!DefaultAppOffer.isInstalled)
+                } else {
+                    Button("Anzeigen …") { showsFormats = true }
                 }
-                .disabled(!summary.hasMotiv)
-                .help("Gibt die Bildformate wieder den Apps, die sie vor Motiv hatten, sonst Vorschau")
-                Button("Anpassen …") { showsFormats = true }
-                    .disabled(!DefaultAppOffer.isInstalled)
             }
         }
         .sheet(isPresented: $showsFormats, onDismiss: { summary = .current }) {
@@ -307,6 +315,7 @@ struct DefaultAppSettingsRow: View {
 /// Sheet listing each image format with the app that opens it.
 struct DefaultAppFormatsView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     /// Changes when a default was set, so the rows read the system again.
     @State private var generation = 0
 
@@ -328,49 +337,59 @@ struct DefaultAppFormatsView: View {
                         } else {
                             Text("Keine").foregroundStyle(.secondary)
                         }
-                        if format.isMotivDefault {
-                            let target = DefaultAppOffer.restoreApplication(for: format).map(FileActions.name(of:)) ?? String(localized: "Vorschau")
-                            Button(String(localized: "Zurück zu \(target)")) {
-                                Task {
-                                    await DefaultAppOffer.restore([format])
-                                    generation += 1
+                        if DefaultAppPermission.isGranted(refused: refused) {
+                            if format.isMotivDefault {
+                                let target = DefaultAppOffer.restoreApplication(for: format).map(FileActions.name(of:)) ?? String(localized: "Vorschau")
+                                Button(String(localized: "Zurück zu \(target)")) {
+                                    Task {
+                                        await DefaultAppOffer.restore([format])
+                                        generation += 1
+                                    }
                                 }
-                            }
-                            .controlSize(.small)
-                            .gridColumnAlignment(.trailing)
-                        } else {
-                            Button("Motiv verwenden") {
-                                Task {
-                                    await DefaultAppOffer.makeDefault(for: [format])
-                                    generation += 1
+                                .controlSize(.small)
+                                .gridColumnAlignment(.trailing)
+                            } else {
+                                Button("Motiv verwenden") {
+                                    Task {
+                                        await DefaultAppOffer.makeDefault(for: [format])
+                                        generation += 1
+                                    }
                                 }
+                                .controlSize(.small)
+                                .gridColumnAlignment(.trailing)
                             }
-                            .controlSize(.small)
-                            .gridColumnAlignment(.trailing)
                         }
                     }
                 }
             }
             .id(generation)
-            Text("macOS fragt für jedes Format einzeln nach, bei allen Formaten also mehrmals hintereinander. Lehnst du einmal ab, fragt Motiv nicht weiter. Zurücksetzen gibt ein Format der App zurück, die es vor Motiv hatte, sonst Vorschau.")
+            Group {
+                if DefaultAppPermission.isGranted(refused: refused) {
+                    Text("macOS fragt für jedes Format einzeln nach, bei allen Formaten also mehrmals hintereinander. Lehnst du einmal ab, fragt Motiv nicht weiter. Zurücksetzen gibt ein Format der App zurück, die es vor Motiv hatte, sonst Vorschau.")
+                } else {
+                    Text(DefaultAppPermission.instructions)
+                }
+            }
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Button("Motiv für alle Formate") {
-                    Task {
-                        await DefaultAppOffer.makeDefault()
-                        generation += 1
+                if DefaultAppPermission.isGranted(refused: refused) {
+                    Button("Motiv für alle Formate") {
+                        Task {
+                            await DefaultAppOffer.makeDefault()
+                            generation += 1
+                        }
                     }
-                }
-                .disabled(DefaultAppOffer.isDefaultForAll)
-                Button("Alle zurücksetzen") {
-                    Task {
-                        await DefaultAppOffer.restore()
-                        generation += 1
+                    .disabled(DefaultAppOffer.isDefaultForAll)
+                    Button("Alle zurücksetzen") {
+                        Task {
+                            await DefaultAppOffer.restore()
+                            generation += 1
+                        }
                     }
+                    .disabled(!DefaultAppOffer.isDefaultForAny)
                 }
-                .disabled(!DefaultAppOffer.isDefaultForAny)
                 Spacer()
                 Button("Fertig") { dismiss() }
                     .keyboardShortcut(.defaultAction)
